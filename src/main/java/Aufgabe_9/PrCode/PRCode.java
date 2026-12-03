@@ -19,7 +19,7 @@ public class PRCode {
     public void berechneMaxPR(){
         int max = 0;
         int drehungen=0;
-        int tmp = 0;
+        int tmp ;
 
         for (int i = 0; i < 4; i++) {
             tmp=berechnePR();
@@ -32,17 +32,17 @@ public class PRCode {
 
 
 
-        maxPrAusgabe(max, drehungen);
+        maxPrAusgabe(drehungen);
 
     }
 
-    private void maxPrAusgabe(int max, int drehungen){
+    private void maxPrAusgabe(int drehungen){
         System.out.println("Maximaler PRCode:");
         for (int i = 0; i < drehungen; i++) {
             dreheBild();
         }
         printPRCode();
-        System.out.println("Das Bild musste um "+90*drehungen+" Grad gedreht werden");
+        System.out.println("Das Bild musste um "+90*drehungen+" Grad ä gedreht werden");
         berechnePR();
 
 
@@ -84,9 +84,7 @@ public class PRCode {
         }
 
         for (int i = 0; i < prBild.length; i++) {
-            for (int j = 0; j < prBild[i].length; j++) {
-                prBild[i][j] = copy[i][j];
-            }
+            System.arraycopy(copy[i], 0, prBild[i], 0, prBild[i].length);
         }
     }
 

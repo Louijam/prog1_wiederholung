@@ -10,26 +10,23 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    implementation fileTree(dir: 'libs/lwjgl-2.9.3', include: ['*.jar'])
-    implementation fileTree(dir: 'libs/slick', include: ['*.jar'])
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+// Main-Klasse deiner Anwendung (anpassen, falls anders)
+application {
+    mainClass = 'org.example.Main' // oder dein tatsächlicher Pfad
 }
 
-application {
-    mainClass = 'Aufgabe_7.MyFirstGame'
+// UTF-8 Encoding für alle Java-Kompilierungen
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
 // JVM-Argumente für 'run' Task setzen
 tasks.named('run') {
+    doFirst {
+        println "Starte mit Encoding: ${System.getProperty('file.encoding')}"
+    }
     jvmArgs = [
             "-Djava.library.path=libs/lwjgl-2.9.3/native/windows",
             "-Dfile.encoding=UTF-8"
     ]
-}
-
-// UTF-8 Encoding für Kompilierung
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
 }

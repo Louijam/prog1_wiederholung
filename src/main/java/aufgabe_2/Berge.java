@@ -4,9 +4,8 @@ public class Berge {
 	private int w1;
 	private int w2;
 	private int w3;
-	private int min;
 	private int max;
-	private int letzteReihe;
+	private int maxLevels;
 
 	public Berge(int w1, int w2, int w3){
 
@@ -18,15 +17,39 @@ public class Berge {
 		this.w3=w3;
 
 
+		print();
 	}
 	public void print(){
 
+		printLine(w1,w2,w3);
 
 
 	}
+
+	private void printLine(int w1, int w2, int w3){
+		if (!printable(w1)){
+			printWhite(w1+1);
+		}else{
+			//printWhite(); hier anzahl leerzeichen+anzahl zeichen+anzahl lehrzeichen+1
+
+			;
+		}
+		if(!printable(w2)){
+			printWhite(w2+1);
+		}else{
+			//hier das gleiche
+		}
+		System.out.println("*");
+
+	}
+
+
+	private boolean printable(int berg){
+		return (berg+1)/2==maxLevels;
+	}
+
 	public void printW1(){
-		int levels=w1/2;
-		for (int i=levels;i>=0;i--){
+			for (int i = maxLevels; i>=0; i--){
 			printWhite(i);
 			printChar(w1-2*i, '*');
 			printWhite(i);
@@ -45,15 +68,13 @@ public class Berge {
 		for (int i=0; i<w;i++){
 			System.out.print(c);
 		}
-
 	}
 
 
 
 	private void setStats(){
-		min= Integer.min(w1, Integer.min(w2, w3));
 		max=Integer.max(w1, Integer.max(w2, w3));
-		letzteReihe=w1+w2+w3+2;
+		maxLevels =(max+1)/2;
 	}
 
 }
